@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Explore, mine and build your own interstellar frontier.">
+  <title>Galactic Frontier</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>GALACTIC <b>FRONTIER</b></span></div>
+      <button class="icon-button" id="settingsButton" aria-label="Settings">⚙</button>
+    </header>
+    <section class="resource-strip" aria-label="Resources">
+      <div class="resource"><span class="resource-icon">◈</span><small>CREDITS</small><strong id="credits">0</strong><em id="creditRate">+0/s</em></div>
+      <div class="resource"><span class="resource-icon crystal">◆</span><small>ORE</small><strong id="ore">0</strong><em id="oreRate">+0/s</em></div>
+      <div class="resource"><span class="resource-icon energy">ϟ</span><small>ENERGY</small><strong id="energy">0</strong><em id="energyRate">+0/s</em></div>
+    </section>
+    <main>
+      <section class="map-shell">
+        <div class="map-heading"><div><span class="eyebrow">FRONTIER SECTOR 01</span><h1>Sol Frontier</h1></div><span class="sector-status"><i></i> SECURE</span></div>
+        <div id="galaxyMap" class="galaxy-map" aria-label="Interactive star map">
+          <div id="mapWorld" class="map-world">
+            <div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+            <div class="route route-one"></div><div class="route route-two"></div>
+            <button class="star-node home-node selected" data-system="Helios"><span class="star core"></span><b>HELIOS</b><small>HOME SYSTEM</small></button>
+            <button class="star-node" data-system="Vesper" style="left:70%;top:24%"><span class="star blue"></span><b>VESPER</b><small>MINERAL RICH</small></button>
+            <button class="star-node" data-system="Kestrel" style="left:78%;top:72%"><span class="star amber"></span><b>KESTREL</b><small>UNEXPLORED</small></button>
+            <button class="star-node" data-system="Nyx" style="left:23%;top:78%"><span class="star violet"></span><b>NYX</b><small>UNEXPLORED</small></button>
+            <button class="star-node distant" data-system="Orion" style="left:15%;top:25%"><span class="star blue"></span><b>ORION</b><small>UNEXPLORED</small></button>
+            <div class="map-label label-a">HELIOS ROUTE</div><div class="map-label label-b">OUTER RIM</div>
+          </div>
+          <div class="map-controls"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="recenter" aria-label="Recenter map">⌖</button></div>
+          <div class="map-hint">DRAG TO EXPLORE · SELECT A STAR SYSTEM</div>
+        </div>
+        <div class="map-footer"><span><i class="legend-dot owned"></i> Your territory</span><span><i class="legend-dot unknown"></i> Uncharted</span><span id="mapCoordinates">SECTOR 01 · 0, 0</span></div>
+      </section>
+      <section class="action-card">
+        <div class="action-copy"><span class="eyebrow">MANUAL EXTRACTION</span><h2>Mine the asteroid belt</h2><p>Collect resources to establish your first automated operation.</p></div>
+        <button id="mineButton" class="mine-button"><span>⛏</span><b>EXTRACT</b><small>+2 ORE · +1 CREDIT</small></button>
+      </section>
+      <section class="overview-grid">
+        <article class="stat-card"><span>PRODUCTION</span><strong id="productionTotal">0</strong><small>resources / second</small></article>
+        <article class="stat-card"><span>FACILITIES</span><strong id="facilityCount">0</strong><small>operational buildings</small></article>
+        <article class="stat-card"><span>FLEET</span><strong id="fleetCount">0</strong><small>active spacecraft</small></article>
+      </section>
+    </main>
+    <nav class="dock" aria-label="Game navigation">
+      <button class="dock-item active" data-panel="overview"><span>⌂</span><small>Overview</small></button>
+      <button class="dock-item" data-panel="build"><span>▦</span><small>Build</small></button>
+      <button class="dock-item" data-panel="fleet"><span>✧</span><small>Fleet</small></button>
+      <button class="dock-item" data-panel="research"><span>⌬</span><small>Research</small></button>
+      <button class="dock-item" data-panel="collection"><span>◇</span><small>Archive</small></button>
+    </nav>
+  </div>
+  <div id="panelBackdrop" class="panel-backdrop"></div>
+  <aside id="gamePanel" class="game-panel" aria-live="polite">
+    <div class="panel-head"><div><span class="eyebrow" id="panelEyebrow">COMMAND</span><h2 id="panelTitle">Overview</h2></div><button id="closePanel" class="icon-button" aria-label="Close panel">×</button></div>
+    <div id="panelContent" class="panel-content"></div>
+  </aside>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
